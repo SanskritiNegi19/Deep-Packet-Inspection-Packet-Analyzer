@@ -73,9 +73,6 @@ npm run dev
 ```
 Open http://localhost:5173
 
-## Try it
-Run `python make_sample.py`, upload `sample.pcap`, block YouTube and analyze. Expected: 4 forwarded, 1 dropped.
-
 ## Command line
 ```bash
 ./engine/dpi_engine in.pcap out.pcap --block-app YouTube --block-ip 192.168.1.50 --block-domain tiktok

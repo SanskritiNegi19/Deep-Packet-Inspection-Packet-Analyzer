@@ -1,0 +1,10 @@
+node_modules/
+dist/
+venv/
+__pycache__/
+*.pyc
+*.pcap
+engine/dpi_engine
+engine/dpi_engine.exe
+.env
+.DS_Store

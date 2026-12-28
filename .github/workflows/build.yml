@@ -1,0 +1,17 @@
+name: build
+on: [push, pull_request]
+jobs:
+  engine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: g++ -std=c++17 -O2 -pthread -Iengine/include engine/*.cpp -o engine/dpi_engine
+      - run: python3 make_sample.py && ./engine/dpi_engine sample.pcap out.pcap --block-app YouTube
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install && npm run build
+        working-directory: frontend

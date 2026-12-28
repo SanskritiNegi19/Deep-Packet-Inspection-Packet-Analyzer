@@ -105,5 +105,3 @@ make_sample.py
 [MIT](LICENSE)
 
 
-# Deep-Packet-Inspection-Packet-Analyzer
-

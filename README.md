@@ -84,7 +84,6 @@ Options: `--lbs`, `--fps` (threads per load balancer), `--json <report file>`.
 engine/      C++ source and headers
 backend/     FastAPI service
 frontend/    React dashboard
-make_sample.py
 ```
 
 ## Limitations

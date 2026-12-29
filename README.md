@@ -11,17 +11,20 @@ A multithreaded deep packet inspection tool that reads `.pcap` captures, identif
 - Dashboard with drag and drop upload, one-click sample capture, traffic breakdown, domain search and filtered `.pcap` download
 
 ## Architecture
+
 ```mermaid
 flowchart LR
-  UI[React dashboard] -->|upload and rules| API[FastAPI]
-  API -->|subprocess| R[Reader]
-  R --> LB[Load balancer threads]
-  LB -->|flow hash| FP[Fast path threads]
-  FP --> W[Writer: filtered pcap]
-  FP --> J[JSON report]
-  J --> API
+    UI[React Dashboard] --> API[FastAPI Backend]
+    API --> R[C++ Packet Reader]
+    R --> LB[Load Balancer Threads]
+    LB --> FP[Fast Path Threads]
+    FP --> W[Filtered PCAP Writer]
+    FP --> J[JSON Report]
+    J --> API
 ```
-Packets of the same flow are hashed to the same fast path thread, so each thread keeps its own flow table without sharing it.
+
+Packets belonging to the same flow are assigned to the same fast-path thread using flow hashing.
+
 
 ## Tech Stack
 
@@ -79,12 +82,35 @@ Open http://localhost:5173
 ```
 Options: `--lbs`, `--fps` (threads per load balancer), `--json <report file>`.
 
-## Project structure
-```
-engine/      C++ source and headers
-backend/     FastAPI service
-frontend/    React dashboard
-```
+
+## Project Structure
+
+Deep-Packet-Analyzer/
+├── .github/
+│   └── workflows/
+│       └── build.yml
+├── backend/
+├── engine/
+│   ├── include/
+│   └── source files
+├── frontend/
+├── output/
+├── test_dpi.pcap
+├── .gitignore
+├── LICENSE
+└── README.md
+
+## Continuous Integration (CI)
+
+This project uses GitHub Actions to automatically validate the application whenever code is pushed or a pull request is created.
+
+### Automated Checks
+
+- **C++ Engine:** Compiles the packet inspection engine using C++17.
+- **Packet Analysis:** Executes the engine against the test PCAP capture file.
+- **Frontend:** Installs Node.js dependencies and builds the React application.
+
+The workflow contains two independent jobs: `engine` and `frontend`.
 
 ## Limitations
 - Offline `.pcap` only: no live capture, pcapng or IPv6
